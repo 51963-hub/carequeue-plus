@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply min-h-[100dvh] overflow-x-hidden bg-[#F2FAF9] font-sans text-slate-800 antialiased;
+  }
+  :focus-visible {
+    @apply outline-none ring-4 ring-teal-500/25;
+  }
+  input[type='date'],
+  input[type='time'] {
+    min-height: 3rem;
+  }
+}
+
+@layer components {
+  /* Liquid Glass surface */
+  .glass {
+    @apply border border-white/80 bg-white/70 shadow-glass backdrop-blur-2xl;
+  }
+  .glass-soft {
+    @apply border border-white/70 bg-white/50 backdrop-blur-xl;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-slate-200/70 bg-white/75 px-4 py-3 text-base text-slate-800 shadow-[inset_0_1px_2px_rgba(15,23,42,0.05)] outline-none transition placeholder:text-slate-400 focus:border-teal-400 focus:bg-white focus:ring-4 focus:ring-teal-500/15 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .input-error {
+    @apply border-rose-300 focus:border-rose-400 focus:ring-rose-500/15;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-slate-700;
+  }
+  .hint {
+    @apply mt-1.5 text-xs leading-relaxed text-slate-500;
+  }
+  .error-text {
+    @apply mt-1.5 text-xs font-medium text-rose-600;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+  .section-title {
+    @apply flex items-center gap-2 text-base font-bold text-slate-800 sm:text-lg;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
